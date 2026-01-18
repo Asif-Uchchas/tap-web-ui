@@ -1,0 +1,100 @@
+<header class="header" [class.scrolled]="scrolled">
+  <div class="container">
+    <div class="header-content">
+      <!-- Logo -->
+      <div class="logo">
+        <a href="#">
+          <img src="assets/tap-logo.png" alt="TAP Logo" class="logo-img">
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav">
+        <ul class="nav-list">
+          <li *ngFor="let item of menuItems" class="nav-item">
+            <a *ngIf="!item.submenu" [href]="item.href" class="nav-link">
+              <span class="nav-icon">{{ item.icon }}</span>
+              <span>{{ item.name }}</span>
+            </a>
+            
+            <div *ngIf="item.submenu" class="dropdown">
+              <button 
+                class="nav-link dropdown-toggle"
+                (mouseenter)="toggleDropdown(item.name)"
+                (mouseleave)="closeDropdown()">
+                <span class="nav-icon">{{ item.icon }}</span>
+                <span>{{ item.name }}</span>
+                <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+              
+              <div 
+                *ngIf="activeDropdown === item.name" 
+                class="dropdown-menu"
+                (mouseenter)="toggleDropdown(item.name)"
+                (mouseleave)="closeDropdown()">
+                <a 
+                  *ngFor="let subItem of item.submenu" 
+                  [href]="subItem.href" 
+                  class="dropdown-item">
+                  <span class="dropdown-icon">{{ subItem.icon }}</span>
+                  <span>{{ subItem.name }}</span>
+                </a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Download Button -->
+      <button class="download-btn">Download App</button>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="mobile-menu-toggle" (click)="toggleMobileMenu()">
+        <span class="bar" [class.open]="mobileMenuOpen"></span>
+        <span class="bar" [class.open]="mobileMenuOpen"></span>
+        <span class="bar" [class.open]="mobileMenuOpen"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav" [class.open]="mobileMenuOpen">
+      <ul class="mobile-nav-list">
+        <li *ngFor="let item of menuItems" class="mobile-nav-item">
+          <a *ngIf="!item.submenu" [href]="item.href" class="mobile-nav-link">
+            <span class="nav-icon">{{ item.icon }}</span>
+            <span>{{ item.name }}</span>
+          </a>
+          
+          <div *ngIf="item.submenu" class="mobile-dropdown">
+            <button 
+              class="mobile-nav-link mobile-dropdown-toggle"
+              (click)="toggleDropdown(item.name)">
+              <span class="nav-icon">{{ item.icon }}</span>
+              <span>{{ item.name }}</span>
+              <svg 
+                class="chevron" 
+                [class.rotate]="activeDropdown === item.name"
+                width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+            
+            <div class="mobile-submenu" [class.open]="activeDropdown === item.name">
+              <a 
+                *ngFor="let subItem of item.submenu" 
+                [href]="subItem.href" 
+                class="mobile-submenu-item">
+                <span class="dropdown-icon">{{ subItem.icon }}</span>
+                <span>{{ subItem.name }}</span>
+              </a>
+            </div>
+          </div>
+        </li>
+      </ul>
+      
+      <button class="mobile-download-btn">Download App</button>
+    </nav>
+  </div>
+</header>
