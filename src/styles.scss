@@ -1,6 +1,23 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --background-color: #ffffff;
+  --text-color: #333333;
+  --header-bg: linear-gradient(135deg, #0d7c4d 0%, #16a34a 100%);
+  --header-scrolled-bg: linear-gradient(135deg, #0a5f3a 0%, #16a34a 100%);
+  --header-text: white;
+  --button-bg: white;
+  --button-text: #16a34a;
+}
 
-/* Basic Reset */
+body.dark {
+  --background-color: #121212;
+  --text-color: #ffffff;
+  --header-bg: linear-gradient(135deg, #1a2a2a 0%, #2a3a3a 100%);
+  --header-scrolled-bg: linear-gradient(135deg, #1a2a2a 0%, #2a3a3a 100%);
+  --header-text: white;
+  --button-bg: #2a3a3a;
+  --button-text: white;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -12,13 +29,12 @@ html {
 }
 
 body {
-  font-family: 'Inter', sans-serif; /* Assuming 'Inter' font is used or will be imported */
+  font-family: 'Inter', sans-serif;
   line-height: 1.6;
-  background-color: #ffffff;
-  color: #333333;
+  background-color: var(--background-color);
+  color: var(--text-color);
 }
 
-/* Global Container */
 .container {
   max-width: 1280px;
   margin: 0 auto;

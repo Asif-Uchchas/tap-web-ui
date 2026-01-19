@@ -1,0 +1,23 @@
+{
+  "header": {
+    "home": "Home",
+    "services": "Services",
+    "send_money": "Send Money",
+    "mobile_recharge": "Mobile Recharge",
+    "cash_out": "Cash Out",
+    "make_payment": "Make Payment",
+    "pay_bills_fees": "Pay Bills/Fees",
+    "fund_transfer": "Fund Transfer",
+    "dps": "DPS",
+    "tickets": "Tickets",
+    "offers": "Offers",
+    "limits_and_charges": "Limits and Charges",
+    "help": "Help",
+    "faq": "FAQ",
+    "contact_us": "Contact Us",
+    "support_center": "Support Center",
+    "user_guide": "User Guide",
+    "careers": "Careers",
+    "download_app": "Download App"
+  }
+}

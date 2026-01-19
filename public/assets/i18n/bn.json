@@ -1,0 +1,23 @@
+{
+  "header": {
+    "home": "হোম",
+    "services": "পরিষেবা",
+    "send_money": "সেন্ড মানি",
+    "mobile_recharge": "মোবাইল রিচার্জ",
+    "cash_out": "ক্যাশ আউট",
+    "make_payment": "পেমেন্ট করুন",
+    "pay_bills_fees": "বিল/ফি প্রদান",
+    "fund_transfer": "ফান্ড ট্রান্সফার",
+    "dps": "ডিপিএস",
+    "tickets": "টিকেট",
+    "offers": "অফার",
+    "limits_and_charges": "লিমিট ও চার্জ",
+    "help": "হেল্প",
+    "faq": "জিজ্ঞাসা",
+    "contact_us": "যোগাযোগ",
+    "support_center": "সাপোর্ট সেন্টার",
+    "user_guide": "ব্যবহার নির্দেশিকা",
+    "careers": "ক্যারিয়ার",
+    "download_app": "অ্যাপ ডাউনলোড করুন"
+  }
+}

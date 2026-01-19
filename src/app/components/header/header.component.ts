@@ -1,5 +1,7 @@
-import { Component, OnInit, HostListener } from '@angular/core';
+import { Component, OnInit, HostListener, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ThemeService } from '../../shared/theme.service';
 
 interface MenuItem {
   name: string;
@@ -17,7 +19,7 @@ interface SubMenuItem {
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslateModule],
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss']
 })
@@ -25,38 +27,42 @@ export class HeaderComponent implements OnInit {
   mobileMenuOpen = false;
   activeDropdown: string | null = null;
   scrolled = false;
+  themeService = inject(ThemeService);
+  showSearch = false;
 
   // Dummy data - will come from backend
   menuItems: MenuItem[] = [
-    { name: 'Home', icon: '🏠', href: '#' },
+    { name: 'header.home', icon: 'fi fi-rr-home', href: '#' },
     {
-      name: 'Services',
-      icon: '💼',
+      name: 'header.services',
+      icon: 'fi fi-rr-briefcase',
       submenu: [
-        { name: 'Send Money', icon: '💸', href: '#send-money' },
-        { name: 'Mobile Recharge', icon: '📱', href: '#recharge' },
-        { name: 'Cash Out', icon: '💰', href: '#cashout' },
-        { name: 'Make Payment', icon: '💳', href: '#payment' },
-        { name: 'Pay Bills/Fees', icon: '📄', href: '#bills' },
-        { name: 'Fund Transfer', icon: '🔄', href: '#transfer' },
-        { name: 'DPS', icon: '🏦', href: '#dps' },
-        { name: 'Tickets', icon: '🎫', href: '#tickets' }
+        { name: 'header.send_money', icon: 'fi fi-rr-paper-plane', href: '#send-money' },
+        { name: 'header.mobile_recharge', icon: 'fi fi-rr-mobile', href: '#recharge' },
+        { name: 'header.cash_out', icon: 'fi fi-rr-money-bill-wave', href: '#cashout' },
+        { name: 'header.make_payment', icon: 'fi fi-rr-credit-card', href: '#payment' },
+        { name: 'header.pay_bills_fees', icon: 'fi fi-rr-document', href: '#bills' },
+        { name: 'header.fund_transfer', icon: 'fi fi-rr-refresh', href: '#transfer' },
+        { name: 'header.dps', icon: 'fi fi-rr-bank', href: '#dps' },
+        { name: 'header.tickets', icon: 'fi fi-rr-ticket', href: '#tickets' }
       ]
     },
-    { name: 'Offers', icon: '🎁', href: '#offers' },
-    { name: 'Limits and Charges', icon: '📊', href: '#limits' },
+    { name: 'header.offers', icon: 'fi fi-rr-gift', href: '#offers' },
+    { name: 'header.limits_and_charges', icon: 'fi fi-rr-chart-pie-alt', href: '#limits' },
     {
-      name: 'Help',
-      icon: '❓',
+      name: 'header.help',
+      icon: 'fi fi-rr-interrogation',
       submenu: [
-        { name: 'FAQ', icon: '💬', href: '#faq' },
-        { name: 'Contact Us', icon: '📞', href: '#contact' },
-        { name: 'Support Center', icon: '🛟', href: '#support' },
-        { name: 'User Guide', icon: '📖', href: '#guide' }
+        { name: 'header.faq', icon: 'fi fi-rr-comments', href: '#faq' },
+        { name: 'header.contact_us', icon: 'fi fi-rr-phone-call', href: '#contact' },
+        { name: 'header.support_center', icon: 'fi fi-rr-headset', href: '#support' },
+        { name: 'header.user_guide', icon: 'fi fi-rr-book-alt', href: '#guide' }
       ]
     },
-    { name: 'Careers', icon: '💼', href: '#careers' }
+    { name: 'header.careers', icon: 'fi fi-rr-briefcase', href: '#careers' }
   ];
+
+  constructor(private translate: TranslateService) {}
 
   @HostListener('window:scroll', [])
   onWindowScroll() {
@@ -80,5 +86,17 @@ export class HeaderComponent implements OnInit {
     setTimeout(() => {
       this.activeDropdown = null;
     }, 200);
+  }
+
+  switchLang(lang: string) {
+    this.translate.use(lang);
+  }
+
+  toggleTheme() {
+    this.themeService.toggleTheme();
+  }
+
+  toggleSearch() {
+    this.showSearch = !this.showSearch;
   }
 }
