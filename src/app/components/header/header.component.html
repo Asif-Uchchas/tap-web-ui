@@ -12,19 +12,45 @@
       <nav class="desktop-nav">
         <ul class="nav-list">
           <li *ngFor="let item of menuItems" class="nav-item">
-            <a *ngIf="!item.submenu" [href]="item.href" class="nav-link">
-              <i class="nav-icon" [class]="item.icon"></i>
+            <!-- Link: Render if NO submenu OR empty submenu -->
+            <a *ngIf="!item.submenu || item.submenu.length === 0" [href]="item.href" class="nav-link">
+              <img 
+                *ngIf="item.icon" 
+                [src]="item.icon" 
+                alt="" 
+                class="nav-icon-svg"
+                onerror="this.src='https://api.iconify.design/mdi/home.svg?color=%23666'"
+              />
+              <img 
+                *ngIf="!item.icon" 
+                src="https://api.iconify.design/mdi/circle.svg?color=%23666" 
+                alt="" 
+                class="nav-icon-svg"
+              />
               <span>{{ item.name | translate }}</span>
             </a>
 
-            <div *ngIf="item.submenu" class="dropdown">
+            <!-- Dropdown: Render ONLY if submenu exists AND has items -->
+            <div *ngIf="item.submenu && item.submenu.length > 0" class="dropdown" (mouseleave)="closeDropdown()">
               <button
                 class="nav-link dropdown-toggle"
                 (mouseenter)="toggleDropdown(item.name)"
-                (mouseleave)="closeDropdown()"
               >
-                <i class="nav-icon" [class]="item.icon"></i>
+                <img 
+                  *ngIf="item.icon" 
+                  [src]="item.icon" 
+                  alt="" 
+                  class="nav-icon-svg"
+                  onerror="this.src='https://api.iconify.design/mdi/menu.svg?color=%23666'"
+                />
+                <img 
+                  *ngIf="!item.icon" 
+                  src="https://api.iconify.design/mdi/circle.svg?color=%23666" 
+                  alt="" 
+                  class="nav-icon-svg"
+                />
                 <span>{{ item.name | translate }}</span>
+                <!-- Chevron is inside this wrapper, so it only shows when the wrapper exists -->
                 <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path
                     d="M4 6L8 10L12 6"
@@ -38,11 +64,22 @@
               <div
                 *ngIf="activeDropdown === item.name"
                 class="dropdown-menu"
-                (mouseenter)="toggleDropdown(item.name)"
-                (mouseleave)="closeDropdown()"
+                (mouseenter)="keepDropdownOpen(item.name)"
               >
                 <a *ngFor="let subItem of item.submenu" [href]="subItem.href" class="dropdown-item">
-                  <i class="dropdown-icon" [class]="subItem.icon"></i>
+                  <img 
+                    *ngIf="subItem.icon" 
+                    [src]="subItem.icon" 
+                    alt="" 
+                    class="dropdown-icon-svg"
+                    onerror="this.src='https://api.iconify.design/mdi/circle-small.svg?color=%23666'"
+                  />
+                  <img 
+                    *ngIf="!subItem.icon" 
+                    src="https://api.iconify.design/mdi/circle-small.svg?color=%23666" 
+                    alt="" 
+                    class="dropdown-icon-svg"
+                  />
                   <span>{{ subItem.name | translate }}</span>
                 </a>
               </div>
@@ -82,18 +119,48 @@
     <nav class="mobile-nav" [class.open]="mobileMenuOpen">
       <ul class="mobile-nav-list">
         <li *ngFor="let item of menuItems" class="mobile-nav-item">
-          <a *ngIf="!item.submenu" [href]="item.href" class="mobile-nav-link">
-            <i class="nav-icon" [class]="item.icon"></i>
-            <span>{{ item.name | translate }}</span>
+          <!-- Link: Render if NO submenu OR empty submenu -->
+          <a *ngIf="!item.submenu || item.submenu.length === 0" [href]="item.href" class="mobile-nav-link">
+            <div class="mobile-nav-left">
+              <img 
+                *ngIf="item.icon" 
+                [src]="item.icon" 
+                alt="" 
+                class="nav-icon-svg"
+                onerror="this.src='https://api.iconify.design/mdi/home.svg?color=%23fff'"
+              />
+              <img 
+                *ngIf="!item.icon" 
+                src="https://api.iconify.design/mdi/circle.svg?color=%23fff" 
+                alt="" 
+                class="nav-icon-svg"
+              />
+              <span>{{ item.name | translate }}</span>
+            </div>
           </a>
 
-          <div *ngIf="item.submenu" class="mobile-dropdown">
+          <!-- Dropdown: Render ONLY if submenu exists AND has items -->
+          <div *ngIf="item.submenu && item.submenu.length > 0" class="mobile-dropdown">
             <button
               class="mobile-nav-link mobile-dropdown-toggle"
               (click)="toggleDropdown(item.name)"
             >
-              <i class="nav-icon" [class]="item.icon"></i>
-              <span>{{ item.name | translate }}</span>
+              <div class="mobile-nav-left">
+                <img 
+                  *ngIf="item.icon" 
+                  [src]="item.icon" 
+                  alt="" 
+                  class="nav-icon-svg"
+                  onerror="this.src='https://api.iconify.design/mdi/menu.svg?color=%23fff'"
+                />
+                <img 
+                  *ngIf="!item.icon" 
+                  src="https://api.iconify.design/mdi/circle.svg?color=%23fff" 
+                  alt="" 
+                  class="nav-icon-svg"
+                />
+                <span>{{ item.name | translate }}</span>
+              </div>
               <svg
                 class="chevron"
                 [class.rotate]="activeDropdown === item.name"
@@ -117,7 +184,19 @@
                 [href]="subItem.href"
                 class="mobile-submenu-item"
               >
-                <i class="dropdown-icon" [class]="subItem.icon"></i>
+                <img 
+                  *ngIf="subItem.icon" 
+                  [src]="subItem.icon" 
+                  alt="" 
+                  class="dropdown-icon-svg"
+                  onerror="this.src='https://api.iconify.design/mdi/circle-small.svg?color=%23fff'"
+                />
+                <img 
+                  *ngIf="!subItem.icon" 
+                  src="https://api.iconify.design/mdi/circle-small.svg?color=%23fff" 
+                  alt="" 
+                  class="dropdown-icon-svg"
+                />
                 <span>{{ subItem.name | translate }}</span>
               </a>
             </div>

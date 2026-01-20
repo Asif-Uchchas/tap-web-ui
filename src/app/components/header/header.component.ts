@@ -31,8 +31,9 @@ export class HeaderComponent implements OnInit {
   themeService = inject(ThemeService);
   menuService = inject(MenuService);
   showSearch = false;
+  private dropdownCloseTimer: any;
 
-  menuItems: MenuItem[] = []; // Initialize as empty array, will be populated from API
+  menuItems: MenuItem[] = [];
 
   constructor(private translate: TranslateService) {}
 
@@ -55,13 +56,34 @@ export class HeaderComponent implements OnInit {
   }
 
   toggleDropdown(menuName: string): void {
-    this.activeDropdown = this.activeDropdown === menuName ? null : menuName;
+    // For mobile
+    if (window.innerWidth < 1024) {
+      this.activeDropdown = this.activeDropdown === menuName ? null : menuName;
+    } else {
+      // For desktop - just open
+      this.clearDropdownTimer();
+      this.activeDropdown = menuName;
+    }
   }
 
   closeDropdown(): void {
-    setTimeout(() => {
+    // Only close dropdown after a delay to allow mouse to move to dropdown menu
+    this.dropdownCloseTimer = setTimeout(() => {
       this.activeDropdown = null;
-    }, 200);
+    }, 150);
+  }
+
+  keepDropdownOpen(menuName: string): void {
+    // Cancel the close timer when mouse enters dropdown menu
+    this.clearDropdownTimer();
+    this.activeDropdown = menuName;
+  }
+
+  private clearDropdownTimer(): void {
+    if (this.dropdownCloseTimer) {
+      clearTimeout(this.dropdownCloseTimer);
+      this.dropdownCloseTimer = null;
+    }
   }
 
   switchLang(lang: string) {

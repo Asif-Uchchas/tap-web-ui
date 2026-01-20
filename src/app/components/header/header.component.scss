@@ -16,6 +16,10 @@
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 1.5rem;
+
+  @media (max-width: 768px) {
+    padding: 0 1rem;
+  }
 }
 
 .header-content {
@@ -29,6 +33,9 @@
   height: 50px;
   width: auto;
   
+  @media (max-width: 768px) {
+    height: 40px;
+  }
 }
 
 .desktop-nav {
@@ -78,16 +85,30 @@
   transform: translateY(-2px);
 }
 
-.nav-icon {
-  font-size: 1.25rem;
+.nav-icon-svg {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.dropdown-icon-svg {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .chevron {
   transition: transform 0.3s ease;
+  margin-left: 4px;
 }
 
 .dropdown-toggle:hover .chevron {
   transform: rotate(180deg);
+}
+
+.dropdown {
+  position: relative;
 }
 
 .dropdown-menu {
@@ -97,13 +118,25 @@
   background: var(--background-color);
   border-radius: 12px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  min-width: 480px;
-  padding: 0.75rem;
+  min-width: 500px;
+  max-width: 650px;
+  padding: 1rem;
   margin-top: 0.5rem;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: 0.5rem;
   animation: fadeInDown 0.3s ease;
+  z-index: 100;
+
+  @media (max-width: 1280px) {
+    min-width: 450px;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+
+  @media (max-width: 1100px) {
+    min-width: 400px;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
 }
 
 @keyframes fadeInDown {
@@ -117,33 +150,49 @@
   }
 }
 
+/* Only showing the modified class */
+
 .dropdown-item {
   display: flex;
+  /* Changed from column to row to put icon in front */
+  flex-direction: row; 
   align-items: center;
+  /* Changed from center to flex-start to align left */
+  justify-content: flex-start;
+  text-align: left;
+  
   gap: 0.75rem;
-  padding: 0.875rem 1rem;
+  padding: 0.75rem 1rem;
   color: var(--text-color);
   text-decoration: none;
   border-radius: 8px;
   transition: all 0.2s ease;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 14px; /* Slightly adjusted for list view */
+  
+  /* Removed min-height: 90px so it fits compactly */
+  min-height: auto; 
+
+  span {
+    word-wrap: break-word;
+    line-height: 1.3;
+  }
 }
 
 .dropdown-item:hover {
   background: #f0fdf4;
   color: #16a34a;
-  transform: translateX(4px);
-}
-
-.dropdown-icon {
-  font-size: 1.5rem;
+  transform: translateY(-2px);
 }
 
 .header-right {
   display: none;
   align-items: center;
   gap: 1rem;
+
+  @media (max-width: 1200px) {
+    gap: 0.75rem;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -163,6 +212,7 @@
   align-items: center;
   justify-content: center;
   transition: background 0.3s ease;
+  font-size: 1.25rem;
 }
 
 .icon-btn:hover {
@@ -186,6 +236,12 @@
   transition: background 0.3s ease;
   font-weight: 500;
   border-radius: 20px;
+  font-size: 14px;
+
+  @media (max-width: 1200px) {
+    padding: 0.4rem;
+    font-size: 13px;
+  }
 }
 
 .lang-btn:hover, .lang-btn.active {
@@ -209,6 +265,12 @@
   transition: all 0.3s ease;
   font-size: 15px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+
+  @media (max-width: 1200px) {
+    padding: 0.65rem 1.25rem;
+    font-size: 14px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -232,7 +294,6 @@
   padding: 0.5rem;
 }
 
-
 @media (min-width: 1024px) {
   .mobile-menu-toggle {
     display: none;
@@ -246,7 +307,6 @@
   border-radius: 3px;
   transition: all 0.3s ease;
 }
-
 
 .bar.open:nth-child(1) {
   transform: rotate(45deg) translate(8px, 8px);
@@ -276,6 +336,7 @@
 .mobile-nav.open {
   max-height: 600px;
   padding-bottom: 1.5rem;
+  overflow-y: auto;
 }
 
 .mobile-nav-list {
@@ -304,8 +365,14 @@
   font-size: 15px;
 }
 
-.mobile-dropdown-toggle {
+.mobile-nav-left {
+  display: flex;
+  align-items: center;
   gap: 0.75rem;
+}
+
+.mobile-dropdown-toggle {
+  gap: 0;
 }
 
 .mobile-submenu {
@@ -355,6 +422,7 @@
   font-size: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
+
 .search-overlay {
   position: fixed;
   top: 0;
@@ -385,6 +453,10 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
   transform: scale(0.9);
   transition: transform 0.3s ease;
+
+  @media (max-width: 768px) {
+    padding: 1.5rem;
+  }
 }
 
 .search-overlay.open .search-modal {
@@ -402,6 +474,10 @@
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--text-color);
+
+  @media (max-width: 768px) {
+    font-size: 1.25rem;
+  }
 }
 
 .close-btn {
@@ -410,6 +486,15 @@
   font-size: 1.5rem;
   color: var(--text-color);
   cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.close-btn:hover {
+  transform: scale(1.1);
 }
 
 .search-input {
@@ -418,4 +503,10 @@
   border: 1px solid #ccc;
   border-radius: 8px;
   font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+
+  &:focus {
+    border-color: #16a34a;
+  }
 }
