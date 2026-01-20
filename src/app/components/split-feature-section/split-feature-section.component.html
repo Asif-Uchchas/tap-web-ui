@@ -1,0 +1,77 @@
+<section class="split-feature">
+  <div class="feature-wrapper" [class.animated]="isAnimated">
+    <div class="feature-card left" 
+         [style.background]="features[0].bgColor"
+         [style.color]="features[0].textColor">
+      <div class="card-content">
+        <h3 class="feature-title">{{ features[0].title }}</h3>
+        <p class="feature-description">{{ features[0].description }}</p>
+        <a [href]="features[0].link" class="feature-link">
+          আরো জানুন
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+      <div class="card-image">
+        <img [src]="features[0].image" [alt]="features[0].title" />
+      </div>
+    </div>
+
+    <div class="feature-card right" 
+         [style.background]="features[1].bgColor"
+         [style.color]="features[1].textColor">
+      <div class="card-content">
+        <h3 class="feature-title">{{ features[1].title }}</h3>
+        <p class="feature-description">{{ features[1].description }}</p>
+        <a [href]="features[1].link" class="feature-link">
+          আরো জানুন
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+      <div class="card-image">
+        <img [src]="features[1].image" [alt]="features[1].title" />
+      </div>
+    </div>
+  </div>
+
+  <div class="feature-wrapper second-row" [class.animated]="isAnimated">
+    <div class="feature-card left" 
+         [style.background]="features[2].bgColor"
+         [style.color]="features[2].textColor">
+      <div class="card-content">
+        <h3 class="feature-title">{{ features[2].title }}</h3>
+        <p class="feature-description">{{ features[2].description }}</p>
+        <a [href]="features[2].link" class="feature-link">
+          আরো জানুন
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+      <div class="card-image">
+        <img [src]="features[2].image" [alt]="features[2].title" />
+      </div>
+    </div>
+
+    <div class="feature-card right" 
+         [style.background]="features[3].bgColor"
+         [style.color]="features[3].textColor">
+      <div class="card-content">
+        <h3 class="feature-title">{{ features[3].title }}</h3>
+        <p class="feature-description">{{ features[3].description }}</p>
+        <a [href]="features[3].link" class="feature-link">
+          আরো জানুন
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+      <div class="card-image">
+        <img [src]="features[3].image" [alt]="features[3].title" />
+      </div>
+    </div>
+  </div>
+</section>

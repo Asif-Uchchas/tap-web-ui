@@ -1,0 +1,43 @@
+<section class="news-blog">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">নতুন কী আছে ট্যাপ এ</h2>
+      <a href="#" class="view-all">
+        সব দেখুন
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="news-grid">
+      <div *ngFor="let item of newsItems" class="news-card">
+        <a [href]="item.link" class="card-link">
+          <div class="news-image">
+            <img [src]="item.image" [alt]="item.title" />
+            <span class="category-badge">{{ item.category }}</span>
+          </div>
+          <div class="news-content">
+            <h3 class="news-title">{{ item.title }}</h3>
+            <div class="news-meta">
+              <span class="meta-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M8 14.5C11.5899 14.5 14.5 11.5899 14.5 8C14.5 4.41015 11.5899 1.5 8 1.5C4.41015 1.5 1.5 4.41015 1.5 8C1.5 11.5899 4.41015 14.5 8 14.5Z" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M8 4V8L10.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                {{ item.date }}
+              </span>
+              <span class="meta-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M1 8C1 8 3.5 3 8 3C12.5 3 15 8 15 8C15 8 12.5 13 8 13C3.5 13 1 8 1 8Z" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                {{ item.views }}
+              </span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

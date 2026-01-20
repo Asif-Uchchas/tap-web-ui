@@ -1,0 +1,89 @@
+.landing-page {
+  min-height: 100vh;
+  background: #E5E5E5;
+}
+
+.cta-banner {
+  padding: 5rem 0;
+  background: #00712B;
+  color: white;
+
+  @media (max-width: 768px) {
+    padding: 3rem 0;
+  }
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+
+  @media (max-width: 768px) {
+    padding: 0 1rem;
+  }
+}
+
+.cta-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3rem;
+
+  @media (max-width: 968px) {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+}
+
+.cta-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+
+  @media (max-width: 768px) {
+    font-size: 1.75rem;
+  }
+}
+
+.cta-description {
+  font-size: 1.25rem;
+  opacity: 0.95;
+
+  @media (max-width: 768px) {
+    font-size: 1rem;
+  }
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+
+  @media (max-width: 968px) {
+    justify-content: center;
+  }
+
+  @media (max-width: 576px) {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+.store-button {
+  display: block;
+  transition: all 0.3s ease;
+
+  img {
+    height: 60px;
+    width: auto;
+
+    @media (max-width: 576px) {
+      height: 50px;
+    }
+  }
+
+  &:hover {
+    transform: translateY(-4px) scale(1.05);
+  }
+}

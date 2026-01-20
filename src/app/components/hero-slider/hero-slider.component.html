@@ -1,0 +1,54 @@
+<section class="hero-slider">
+  <div class="container">
+    <div class="slider-wrapper">
+      <div class="slides" [style.transform]="'translateX(-' + currentSlide * 100 + '%)'">
+        <div *ngFor="let slide of slides; let i = index" 
+             class="slide" 
+             [style.background]="slide.bgColor">
+          <div class="slide-content">
+            <div class="text-content">
+              <h1 class="slide-title">{{ slide.title }}</h1>
+              <h2 class="slide-subtitle">{{ slide.subtitle }}</h2>
+              <p class="slide-description">{{ slide.description }}</p>
+              <a [href]="slide.buttonLink" class="cta-button">{{ slide.buttonText }}</a>
+            </div>
+            <div class="image-content">
+              <img [src]="slide.image" [alt]="slide.title" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button class="nav-arrow prev" (click)="prevSlide()" aria-label="Previous slide">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button class="nav-arrow next" (click)="nextSlide()" aria-label="Next slide">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- Dots Navigation -->
+      <div class="dots-navigation">
+        <button *ngFor="let slide of slides; let i = index"
+                class="dot"
+                [class.active]="i === currentSlide"
+                (click)="goToSlide(i)"
+                [attr.aria-label]="'Go to slide ' + (i + 1)">
+        </button>
+        <button class="pause-button" (click)="toggleAutoplay()" [attr.aria-label]="isPlaying ? 'Pause' : 'Play'">
+          <svg *ngIf="isPlaying" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="3" y="2" width="4" height="12" rx="1"/>
+            <rect x="9" y="2" width="4" height="12" rx="1"/>
+          </svg>
+          <svg *ngIf="!isPlaying" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M4 2L13 8L4 14V2Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

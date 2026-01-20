@@ -1,0 +1,31 @@
+<section class="icon-services">
+  <div class="container">
+    <h2 class="section-title">ট্যাপ-এর সার্ভিস সম্পর্কে আরো জানুন</h2>
+    
+    <div class="carousel-wrapper">
+      <button class="carousel-arrow prev" (click)="scroll('left')" aria-label="Previous">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="services-carousel" #carousel>
+        <a *ngFor="let service of iconServices" 
+           [href]="service.link" 
+           class="service-item"
+           [style.--item-color]="service.color">
+          <div class="icon-wrapper">
+            <img [src]="service.icon" [alt]="service.name" />
+          </div>
+          <span class="service-name">{{ service.name }}</span>
+        </a>
+      </div>
+
+      <button class="carousel-arrow next" (click)="scroll('right')" aria-label="Next">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>

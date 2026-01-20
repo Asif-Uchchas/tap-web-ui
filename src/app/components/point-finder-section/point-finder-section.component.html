@@ -1,0 +1,44 @@
+<section class="point-finder">
+  <div class="container">
+    <div class="content-wrapper">
+      <div class="text-section">
+        <h2 class="section-title">দারুণ সব ট্যাপ অফার নিন</h2>
+        <p class="section-description">
+          পেমেন্ট ট্যাপ করে আকর্ষণীয় ক্যাশব্যাক ও ডিসকাউন্ট অফার নিন
+        </p>
+        <a href="#" class="cta-button">
+          আরো অফার দেখুন
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="cards-grid">
+        <div *ngFor="let point of pointTypes" class="point-card">
+          <div class="card-image">
+            <img [src]="point.image" [alt]="point.title" />
+          </div>
+          <div class="card-content">
+            <div class="icon-wrapper">
+              <img [src]="point.icon" [alt]="" class="point-icon" />
+            </div>
+            <h3 class="card-title">{{ point.title }}</h3>
+            <p class="card-description">{{ point.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="point-types-grid">
+      <div *ngFor="let type of serviceTypes" class="service-type-card">
+        <div class="type-icon">
+          <img [src]="type.icon" [alt]="type.title" />
+        </div>
+        <h4 class="type-title">{{ type.title }}</h4>
+        <p class="type-description">{{ type.description }}</p>
+        <a [href]="type.link" class="type-link">বিস্তারিত</a>
+      </div>
+    </div>
+  </div>
+</section>

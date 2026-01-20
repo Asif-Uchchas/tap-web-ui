@@ -1,9 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './components/header/header.component';
-import { LandingComponent } from './pages/landing/landing.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { LandingPageComponent } from './pages/landing/landing-page.component';
 
 @Component({
   selector: 'app-root',
