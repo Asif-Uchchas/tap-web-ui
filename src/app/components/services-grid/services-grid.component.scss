@@ -1,6 +1,6 @@
 .services-grid {
   padding: 5rem 0;
-  background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+  background: #E5E5E5;
 
   @media (max-width: 768px) {
     padding: 3rem 0;
@@ -67,7 +67,7 @@
   position: relative;
   height: 250px;
   overflow: hidden;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #00712B;
 
   img {
     width: 100%;
@@ -147,7 +147,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #e91e63;
+  color: #00712B;
   font-weight: 600;
   text-decoration: none;
   transition: all 0.3s ease;

@@ -31,7 +31,7 @@ export class HeroSliderComponent implements OnInit, OnDestroy {
       buttonText: 'বিস্তারিত জানুন',
       buttonLink: '#',
       image: 'https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=600&h=500&fit=crop',
-      bgColor: 'linear-gradient(135deg, #e91e63 0%, #c2185b 100%)'
+      bgColor: '#00712B'
     },
     {
       title: 'Digital Payment',
@@ -40,7 +40,7 @@ export class HeroSliderComponent implements OnInit, OnDestroy {
       buttonText: 'Get Started',
       buttonLink: '#',
       image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=500&fit=crop',
-      bgColor: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+      bgColor: '#00712B'
     },
     {
       title: 'Secure & Fast',
@@ -49,7 +49,7 @@ export class HeroSliderComponent implements OnInit, OnDestroy {
       buttonText: 'Learn More',
       buttonLink: '#',
       image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=500&fit=crop',
-      bgColor: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
+      bgColor: '#00712B'
     }
   ];
 

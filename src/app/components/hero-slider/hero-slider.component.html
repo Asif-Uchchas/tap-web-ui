@@ -1,5 +1,7 @@
 <section class="hero-slider">
   <div class="container">
+    
+    <!-- 1. The Slider Banner (Design kept exactly as requested) -->
     <div class="slider-wrapper">
       <div class="slides" [style.transform]="'translateX(-' + currentSlide * 100 + '%)'">
         <div *ngFor="let slide of slides; let i = index" 
@@ -18,27 +20,44 @@
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Navigation Arrows -->
-      <button class="nav-arrow prev" (click)="prevSlide()" aria-label="Previous slide">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </button>
-      <button class="nav-arrow next" (click)="nextSlide()" aria-label="Next slide">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </button>
+    <!-- 2. Bottom Section (Text + Controls) -->
+    <div class="bottom-controls-area">
+      
+      <!-- Campaign Text & Link -->
+      <div class="campaign-info">
+        <h3 class="campaign-text">সাথে আছে ট্যাপ</h3>
+        <a href="#" class="campaign-btn">বিস্তারিত দেখুন</a>
+      </div>
 
-      <!-- Dots Navigation -->
-      <div class="dots-navigation">
-        <button *ngFor="let slide of slides; let i = index"
-                class="dot"
-                [class.active]="i === currentSlide"
-                (click)="goToSlide(i)"
-                [attr.aria-label]="'Go to slide ' + (i + 1)">
+      <!-- Controls Row (Arrows + Dots + Pause) -->
+      <div class="controls-row">
+        <!-- Previous Arrow -->
+        <button class="control-btn prev" (click)="prevSlide()" aria-label="Previous slide">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
         </button>
+
+        <!-- Dots -->
+        <div class="dots-navigation">
+          <button *ngFor="let slide of slides; let i = index"
+                  class="dot"
+                  [class.active]="i === currentSlide"
+                  (click)="goToSlide(i)"
+                  [attr.aria-label]="'Go to slide ' + (i + 1)">
+          </button>
+        </div>
+
+        <!-- Next Arrow -->
+        <button class="control-btn next" (click)="nextSlide()" aria-label="Next slide">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <!-- Pause Button -->
         <button class="pause-button" (click)="toggleAutoplay()" [attr.aria-label]="isPlaying ? 'Pause' : 'Play'">
           <svg *ngIf="isPlaying" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
             <rect x="3" y="2" width="4" height="12" rx="1"/>
@@ -49,6 +68,7 @@
           </svg>
         </button>
       </div>
+
     </div>
   </div>
 </section>

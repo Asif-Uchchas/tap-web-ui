@@ -19,45 +19,45 @@ export class IconServicesCarouselComponent {
   iconServices: IconService[] = [
     {
       name: 'সেন্ড মানি',
-      icon: 'https://api.iconify.design/mdi/send-circle.svg?color=%23e91e63&width=55',
+      icon: 'https://api.iconify.design/mdi/send-circle.svg?color=%2300712B&width=55',
       link: '#',
-      color: '#e91e63'
+      color: '#00712B'
     },
     {
       name: 'মোবাইল রিচার্জ',
-      icon: 'https://api.iconify.design/mdi/cellphone-wireless.svg?color=%2316a34a&width=55',
+      icon: 'https://api.iconify.design/mdi/cellphone-wireless.svg?color=%2300712B&width=55',
       link: '#',
-      color: '#16a34a'
+      color: '#00712B'
     },
     {
       name: 'পেমেন্ট',
-      icon: 'https://api.iconify.design/mdi/shopping-outline.svg?color=%23f59e0b&width=55',
+      icon: 'https://api.iconify.design/mdi/shopping-outline.svg?color=%2300712B&width=55',
       link: '#',
-      color: '#f59e0b'
+      color: '#00712B'
     },
     {
       name: 'ক্যাশ আউট',
-      icon: 'https://api.iconify.design/mdi/hand-coin.svg?color=%2306b6d4&width=55',
+      icon: 'https://api.iconify.design/mdi/hand-coin.svg?color=%2300712B&width=55',
       link: '#',
-      color: '#06b6d4'
+      color: '#00712B'
     },
     {
       name: 'ট্যাপ বাজার',
-      icon: 'https://api.iconify.design/mdi/storefront.svg?color=%238b5cf6&width=55',
+      icon: 'https://api.iconify.design/mdi/storefront.svg?color=%2300712B&width=55',
       link: '#',
-      color: '#8b5cf6'
+      color: '#00712B'
     },
     {
       name: 'অ্যাড মানি',
-      icon: 'https://api.iconify.design/mdi/wallet-plus.svg?color=%23ec4899&width=55',
+      icon: 'https://api.iconify.design/mdi/wallet-plus.svg?color=%2300712B&width=55',
       link: '#',
-      color: '#ec4899'
+      color: '#00712B'
     },
     {
       name: 'পে বিল',
-      icon: 'https://api.iconify.design/mdi/receipt-text.svg?color=%23f97316&width=55',
+      icon: 'https://api.iconify.design/mdi/receipt-text.svg?color=%2300712B&width=55',
       link: '#',
-      color: '#f97316'
+      color: '#00712B'
     }
   ];
 

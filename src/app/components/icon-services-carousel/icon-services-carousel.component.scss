@@ -1,6 +1,6 @@
 .icon-services {
   padding: 5rem 0;
-  background: white;
+  background: #E5E5E5;
 
   @media (max-width: 768px) {
     padding: 3rem 0;
@@ -72,7 +72,7 @@
 
     .icon-wrapper {
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-      background: var(--item-color);
+      background: #00712B;
 
       img {
         filter: brightness(0) invert(1);
@@ -90,7 +90,7 @@
   width: 100px;
   height: 100px;
   border-radius: 20px;
-  background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+  background: #E5E5E5;
   display: flex;
     align-items: center;
   justify-content: center;
@@ -145,8 +145,8 @@
   color: #4a5568;
 
   &:hover {
-    background: #e91e63;
-    border-color: #e91e63;
+    background: #00712B;
+    border-color: #00712B;
     color: white;
     transform: translateY(-50%) scale(1.1);
   }
